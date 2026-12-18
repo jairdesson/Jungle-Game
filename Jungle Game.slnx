@@ -1,0 +1,7 @@
+<Solution>
+  <Configurations>
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="Jungle Game.vcxproj" Id="f9cc4932-1d7c-4bb8-a35c-23d8c97b41b1" />
+</Solution>
