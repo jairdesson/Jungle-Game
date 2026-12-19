@@ -1,11 +1,11 @@
 #include "Base.hpp"
-
+#include "Player.hpp"
 
 // Constructor
-Jungle::Base::Base() : Window(sf::VideoMode({ 1366, 768 }), "Jungle Game In C++")
+Jungle::Base::Base() : Window(sf::VideoMode({ 1366, 768 }), "Jungle Game In C++"), Player(sf::Vector2f(200.0f, 100.0f), sf::Vector2f(50.0f, 50.0f))
 {
 
-	//
+	// Execute Loop Window
 	Execute();
 }
 
@@ -40,13 +40,19 @@ void Jungle::Base::Execute()
 			}
 
 		}
+		// Clear Window
+		Window.clear(sf::Color::Black);
+
+		// Movement Player
+		Player.Movement();
+
+		// Draw Player
+		Window.draw(Player.GetBody());
+
+		// Display
+		Window.display();
 
 	}
 
-	// Clear Window
-	Window.clear(sf::Color::White);
 
-
-	// Display
-	Window.display();
 }
