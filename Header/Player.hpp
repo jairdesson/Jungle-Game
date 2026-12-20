@@ -1,40 +1,29 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include "Character.hpp"
 
-namespace Player
+namespace Jungle 
 {
-	// Class Player
-	class Player
-	{
-		// Private
-	private:
-		// Player Body
-		sf::RectangleShape Body;
+		// Class Player
+		class Player : public Character
+		{
+			// Private
+		private:
+			// Initialize
+			void Initialize();
 
-		// Speed
-		sf::Vector2f Speed;
+			// Public
+		public:
+			// Constructor
+			Player();
 
-		// Initialize
-		void Initialize();
+			// Constructor Position Size
+			Player(const sf::Vector2f Position, const sf::Vector2f Size);
 
-		// Public
-	public:
-		// Constructor
-		Player();
+			// Destructor
+			~Player();
 
-		// Constructor Body
-		Player(const sf::RectangleShape Body);
-
-		// Constructor Position Size
-		Player(const sf::Vector2f Position, const sf::Vector2f Size);
-
-		// Destructor
-		~Player();
-
-		// GetBody
-		const sf::RectangleShape GetBody();
-
-		// Movement
-		void Movement();
-	};
-}
+			// Movement
+			void Movement() override;
+		};
+	}

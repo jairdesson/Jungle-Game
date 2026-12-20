@@ -1,61 +1,57 @@
 #include "Player.hpp"
 
 // Initialize
-void Player::Player::Initialize()
+void Jungle::Player::Initialize()
 {
 	// Set Speed
 	Speed = sf::Vector2f(1.0f, 1.0f);
 
-
 	// Set Color
 	Body.setFillColor((sf::Color::Green));
-
-	// Set Position
-	// Body.setPosition(sf::Vector2f(100.0f, 100.0f));
-
-	// Set Size
-	 // Body.setSize(sf::Vector2f(50.0f, 50.0f));
-	
 }
 
 // Constructor
-Player::Player::Player()
+Jungle::Player::Player()
 {
 	Initialize();
 }
 
+/*
 // Constructor Body
-Player::Player::Player(const sf::RectangleShape Body) : Body(Body)
+Jungle::Player::Player(const sf::RectangleShape Body) : Body(Body)
 {
 	Initialize();
 }
+*/
 
 // Constructor Position Size
-Player::Player::Player(const sf::Vector2f Position, const sf::Vector2f Size)
+Jungle::Player::Player(const sf::Vector2f Position, const sf::Vector2f Size) : Character(Position, Size)
 {
 	// Set Position
-	Body.setPosition(Position);
+	// Body.setPosition(Position);
 
 	// Set Position
-	Body.setSize(Size);
+	// Body.setSize(Size);
 
 	// Initialize
 	Initialize();
 }
 
 // Destructor
-Player::Player::~Player()
+Jungle::Player::~Player()
 {
 }
 
+/*
 // GetBody
-const sf::RectangleShape Player::Player::GetBody()
+const sf::RectangleShape Jungle::Player::GetBody()
 {
 	return Body;
 }
+*/
 
 // Movement
-void Player::Player::Movement()
+void Jungle::Player::Movement()
 {
 	if (sf::Keyboard::isKeyPressed(sf::Keyboard::Scan::A))
 	{

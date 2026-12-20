@@ -5,7 +5,7 @@
 int main()
 {
 
-	// std::cout << "Hello World\n";
+	// Start Game
 	Jungle::Base Jungle;
 
 	return 0;

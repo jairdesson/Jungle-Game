@@ -1,9 +1,20 @@
 #include "Base.hpp"
-#include "Player.hpp"
 
 // Constructor
-Jungle::Base::Base() : Window(sf::VideoMode({ 1366, 768 }), "Jungle Game In C++"), Player(sf::Vector2f(200.0f, 100.0f), sf::Vector2f(50.0f, 50.0f))
+Jungle::Base::Base() : Window(sf::VideoMode({ 1366, 768 }), "Jungle Game In C++"), Characters()
 {
+	// Create Player
+	Jungle::Player* Player = new Jungle::Player(sf::Vector2f(100.0f, 100.0f), sf::Vector2f(50.0f, 50.0f));
+
+	// Create Enemy
+	Jungle::Enemy* Enemy = new Jungle::Enemy(sf::Vector2f(250.0f, 250.0f), sf::Vector2f(50.0f, 50.0f), Player);
+
+
+	// Add Player To Vector
+	Characters.push_back(Player);
+
+	// Add Enemy To Vector
+	Characters.push_back(Enemy);
 
 	// Execute Loop Window
 	Execute();
@@ -12,6 +23,7 @@ Jungle::Base::Base() : Window(sf::VideoMode({ 1366, 768 }), "Jungle Game In C++"
 // Destructor
 Jungle::Base::~Base()
 {
+
 }
 
 // Execute
@@ -41,18 +53,22 @@ void Jungle::Base::Execute()
 
 		}
 		// Clear Window
-		Window.clear(sf::Color::Black);
+		Window.clear(sf::Color::White);
 
-		// Movement Player
-		Player.Movement();
+		// Draw Characters
+		for (int i = 0; i < Characters.size(); i++)
+		{
+			// Characters Movement
+			Characters.at(i)->Movement();
 
-		// Draw Player
-		Window.draw(Player.GetBody());
+			// Draw Player
+			Window.draw(Characters.at(i)->GetBody());
+		}
 
 		// Display
 		Window.display();
-
 	}
 
-
+	// Clear Characters Vector
+	Characters.clear();
 }

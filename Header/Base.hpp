@@ -1,6 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
+#include "Character.hpp"
 #include "Player.hpp"
+#include "Enemy.hpp"
 
 
 
@@ -13,9 +15,8 @@ namespace Jungle
 		// Window
 		sf::RenderWindow Window;
 		
-		// Player Character
-		Player::Player Player;
-		
+		// Characters Vector
+		std::vector<Jungle::Character*> Characters;
 
 		// Public
 	public:// Constructor
