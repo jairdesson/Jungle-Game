@@ -56,6 +56,33 @@ void Jungle::Enemy::PursuePlayer(sf::Vector2f PlayerLocation, sf::Vector2f Enemy
 // Movement Aleatory
 void Jungle::Enemy::AleatoryMovement()
 {
+	if (AleatoryDirection == 0)
+	{
+		Body.move(sf::Vector2f(Speed.x, 0.0f));
+	}
+	else if (AleatoryDirection == 1)
+	{
+		Body.move(sf::Vector2f(-Speed.x, 0.0f));
+	}
+	else if (AleatoryDirection == 2)
+	{
+		Body.move(sf::Vector2f(0.0f, Speed.y));
+	}
+	else if (AleatoryDirection == 3)
+	{
+		Body.move(sf::Vector2f(0.0f, -Speed.y));
+	}
+
+	// Clock Time In Seconds
+	float DeltaTime = Clock.getElapsedTime().asSeconds();
+
+	// Change Aleatory Direction Every 1 Second 
+	if (DeltaTime >= 1.0f)
+	{
+		AleatoryDirection = rand() % 4;
+		Clock.restart();
+	}
+
 }
 
 // Movement
@@ -67,10 +94,16 @@ void Jungle::Enemy::Movement()
 	// Get Enemy Location
 	sf::Vector2f EnemyLocation = Body.getPosition();
 
+	// Pursue The Player If The Enemy Is Inside The Detection Radius
 	if (fabs(PlayerLocation.x - EnemyLocation.x) <= DetectionRadius_X && (fabs(PlayerLocation.y - EnemyLocation.y) <= DetectionRadius_Y))
 	{
 		// Pursue The Player Function
 		PursuePlayer(PlayerLocation, EnemyLocation);
+	}
+	else
+	{
+		// Aleatory Movement Function
+		AleatoryMovement();
 	}
 }
 
