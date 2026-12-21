@@ -1,7 +1,7 @@
 #include "Base.hpp"
 
 // Constructor
-Jungle::Base::Base() : Window(sf::VideoMode({ 1366, 768 }), "Jungle Game In C++"), Characters()
+Jungle::Base::Base() : Characters(), Instance(DisplayManager::GetInstance())
 {
 	// Create Player
 	Jungle::Player* Player = new Jungle::Player(sf::Vector2f(100.0f, 100.0f), sf::Vector2f(50.0f, 50.0f));
@@ -30,16 +30,16 @@ Jungle::Base::~Base()
 void Jungle::Base::Execute()
 {
 	// Game Loop
-	while (Window.isOpen())
+	while (Instance->IsWindowOpen())
 	{
 		// Process Events
-		while (const std::optional event = Window.pollEvent())
+		while (const std::optional event = Instance->GetWindow()->pollEvent())
 		{
 			// Close Window To Exit
 			if (event->is<sf::Event::Closed>())
 			{
 				// Close Window
-				Window.close();
+				Instance->CloseWindow();
 			}
 
 			// Keyboard Events
@@ -47,13 +47,13 @@ void Jungle::Base::Execute()
 			{
 				if (Key->code == sf::Keyboard::Key::Escape)
 				{
-					Window.close();
+					// Close Window
+					Instance->CloseWindow();
 				}
 			}
-
 		}
 		// Clear Window
-		Window.clear(sf::Color::White);
+		Instance->ClearWindow(sf::Color::White);
 
 		// Draw Characters
 		for (int i = 0; i < Characters.size(); i++)
@@ -62,11 +62,11 @@ void Jungle::Base::Execute()
 			Characters.at(i)->Movement();
 
 			// Draw Player
-			Window.draw(Characters.at(i)->GetBody());
+			Instance->DrawElements(Characters.at(i)->GetBody());
 		}
 
-		// Display
-		Window.display();
+		// Show Elements In Window
+		Instance->ShowElements();
 	}
 
 	// Clear Characters Vector

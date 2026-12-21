@@ -1,8 +1,8 @@
 #pragma once
 #include <SFML/Graphics.hpp>
-#include "Character.hpp"
 #include "Player.hpp"
 #include "Enemy.hpp"
+#include "DisplayManager.hpp"
 
 
 
@@ -12,9 +12,9 @@ namespace Jungle
 	{
 		// Private
 	private:
-		// Window
-		sf::RenderWindow Window;
-		
+		// Display Manager
+		DisplayManager* Instance;
+
 		// Characters Vector
 		std::vector<Jungle::Character*> Characters;
 

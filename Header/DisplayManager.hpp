@@ -13,26 +13,32 @@ namespace Jungle
 		// Singleton Instance Constructor
 		static DisplayManager* Instance;
 
+		// Constructor
+		DisplayManager();
+
 		// Protected 
 	protected:
 
 		// Public
 	public:
+	
 		// Destructor
 		~DisplayManager();
 
+		// Get Singleton Instance
+		static DisplayManager* GetInstance();
+		
+		// Get Window
 		sf::RenderWindow* GetWindow();
 
-		static DisplayManager* GetInstance();
-
-		// Display Window
-		void DisplayWindow();
-
 		// Clear Window
-		void ClearWindow();
+		void ClearWindow(sf::Color Color);
 
 		// Draw Elements In Display 
 		void DrawElements(sf::RectangleShape Body);
+
+		// Show Elements
+		void ShowElements();
 
 		// Close Window
 		void CloseWindow();
